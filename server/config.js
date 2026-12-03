@@ -112,6 +112,11 @@ const conf = convict({
     default: '',
     env: 'REDIS_DB'
   },
+  redis_tls: {
+    format: Boolean,
+    default: false,
+    env: 'REDIS_TLS'
+  },
   redis_event_expire: {
     format: Boolean,
     default: false,

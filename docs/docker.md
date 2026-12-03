@@ -67,7 +67,7 @@ Redis is used as the metadata database for the backend and is required no matter
 
 | Name  | Description |
 |------------------|-------------|
-| `REDIS_HOST`, `REDIS_PORT`, `REDIS_USER`, `REDIS_PASSWORD`, `REDIS_DB` | Host name, port, and pass of the Redis server (defaults to `localhost`, `6379`, and no password)
+| `REDIS_HOST`, `REDIS_PORT`, `REDIS_USER`, `REDIS_PASSWORD`, `REDIS_DB`, `REDIS_TLS` | Host name, port, user, password, db number, and TLS enable flag for the Redis server (defaults to `localhost`, `6379`, no password, no user, and TLS disabled)
 | `FILE_DIR`       | Directory for storage inside the Docker container (defaults to `/uploads`)
 | `S3_BUCKET`  | The S3 bucket name to use (only set if using S3 for storage)
 | `S3_ENDPOINT` | An optional custom endpoint to use for S3 (defaults to AWS)
