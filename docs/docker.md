@@ -68,6 +68,7 @@ Redis is used as the metadata database for the backend and is required no matter
 | Name  | Description |
 |------------------|-------------|
 | `REDIS_HOST`, `REDIS_PORT`, `REDIS_USER`, `REDIS_PASSWORD`, `REDIS_DB` | Host name, port, and pass of the Redis server (defaults to `localhost`, `6379`, and no password)
+| `REDIS_RETRY_DELAY`, `REDIS_RETRY_TIME` | When Redis is unreachable, Send keeps trying to reconnect every `REDIS_RETRY_DELAY` milliseconds (defaults to `500`). Requests wait up to `REDIS_RETRY_TIME` milliseconds (defaults to `10000`) for it to come back, after that they fail until Redis is reachable again
 | `FILE_DIR`       | Directory for storage inside the Docker container (defaults to `/uploads`)
 | `S3_BUCKET`  | The S3 bucket name to use (only set if using S3 for storage)
 | `S3_ENDPOINT` | An optional custom endpoint to use for S3 (defaults to AWS)
