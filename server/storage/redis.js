@@ -23,6 +23,9 @@ module.exports = function(config) {
     // Always keep reconnecting, never give up
     retry_strategy: () => config.redis_retry_delay
   };
+  if (config.redis_tls) {
+    client_config.tls = true;
+  }
   if (config.redis_user != null && config.redis_user.length > 0)
     client_config.user = config.redis_user;
   if (config.redis_password != null && config.redis_password.length > 0)
