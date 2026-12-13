@@ -11,23 +11,22 @@ module.exports = function(archive) {
           <button
             class="border-2 border-primary cursor-pointer py-4 px-6 font-semibold rounded-lg w-full flex-shrink-0"
             onclick="${close}"
-            title="${state.translate('cancelButton')}"
+            title="${state.translate('deletePopupCancel')}"
           >
-            ${state.translate('cancelButton')}
+            ${state.translate('deletePopupCancel')}
           </button>
           <button
             class="btn rounded-lg w-full flex-shrink-0"
             onclick="${confirm}"
-            title="${state.translate('continueButton')}"
+            title="${state.translate('deleteButtonHover')}"
           >
-            ${state.translate('continueButton')}
+            ${state.translate('deleteButtonHover')}
           </button>
         </div>
       </send-ok-dialog>
     `;
 
     function confirm(event) {
-      console.log(state);
       event.stopPropagation();
       emit('confirmedDelete', archive);
       close();
