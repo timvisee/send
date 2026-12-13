@@ -1,5 +1,18 @@
 import { blobStream, concatStream } from './streams';
 
+const DEFAULT_NAME_PREFIX = 'Send-Archive';
+const DEFAULT_NAME_TEMPLATE = '{prefix}';
+
+// Characters that are not allowed in file names on common platforms
+// eslint-disable-next-line no-control-regex
+const UNSAFE_NAME_CHARS = /[<>:"/\\|?*\x00-\x1f]+/g;
+
+function sanitizeName(name) {
+  return String(name || '')
+    .replace(UNSAFE_NAME_CHARS, '_')
+    .trim();
+}
+
 function isDupe(newFile, array) {
   for (const file of array) {
     if (
@@ -18,8 +31,8 @@ export default class Archive {
     files = [],
     defaultTimeLimit = 86400,
     defaultDownloadLimit = 1,
-    namePrefix = 'Send-Archive',
-    nameTemplate = '{prefix}'
+    namePrefix = DEFAULT_NAME_PREFIX,
+    nameTemplate = DEFAULT_NAME_TEMPLATE
   ) {
     this.files = Array.from(files);
     this.defaultTimeLimit = defaultTimeLimit;
@@ -53,7 +66,7 @@ export default class Archive {
     const datetime = `${date}-${hh}${mi}`;
     const firstName = this.files[0] ? this.files[0].name : '';
     const firstBase = firstName.replace(/\.[^./\\]+$/, '');
-    const filename = firstBase.replace(/[^\w.\-]+/g, '_') || 'file';
+    const filename = sanitizeName(firstBase) || 'file';
     const tokens = {
       prefix: this.namePrefix,
       datetime,
@@ -67,11 +80,15 @@ export default class Archive {
       mi,
       ss
     };
-    const rendered = (this.nameTemplate || '{prefix}').replace(
-      /\{(\w+)\}/g,
-      (match, key) => (key in tokens ? tokens[key] : match)
+    const rendered = (
+      this.nameTemplate || DEFAULT_NAME_TEMPLATE
+    ).replace(/\{(\w+)\}/g, (match, key) =>
+      Object.prototype.hasOwnProperty.call(tokens, key) ? tokens[key] : match
     );
-    const cleaned = rendered.replace(/[/\\]+/g, '_').trim() || this.namePrefix;
+    const cleaned =
+      sanitizeName(rendered) ||
+      sanitizeName(this.namePrefix) ||
+      DEFAULT_NAME_PREFIX;
     return cleaned.toLowerCase().endsWith('.zip') ? cleaned : `${cleaned}.zip`;
   }
 
@@ -111,6 +128,11 @@ export default class Archive {
     const newSize = newFiles.reduce((total, file) => total + file.size, 0);
     if (this.size + newSize > maxSize) {
       throw new Error('fileTooBig');
+    }
+    // Timestamp the archive name when the first files are added, not when the
+    // page was loaded
+    if (this.files.length === 0 && newFiles.length > 0) {
+      this.createdAt = new Date();
     }
     this.files = this.files.concat(newFiles);
     return true;

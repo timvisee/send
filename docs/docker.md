@@ -52,6 +52,17 @@ Configure the limits for uploads and downloads. Long expiration times are risky 
 | `EXPIRE_TIMES_SECONDS` | Expire time options to show in UI dropdown, e.g. `3600,86400,604800,2592000,31536000`
 | `DEFAULT_DOWNLOADS` | Default download limit in UI (defaults to `1`)
 | `DEFAULT_EXPIRE_SECONDS` | Default expire time in UI (defaults to `86400`)
+| `ARCHIVE_NAME_PREFIX` | Name prefix for multi-file uploads (defaults to `Send-Archive`)
+| `ARCHIVE_NAME_TEMPLATE` | Name template for multi-file uploads, `.zip` is appended (defaults to `{prefix}`)
+
+`ARCHIVE_NAME_TEMPLATE` supports these placeholders, rendered in the uploader's local time:
+
+- `{prefix}`: the value of `ARCHIVE_NAME_PREFIX`
+- `{filename}`: name of the first file, without extension
+- `{date}`: `YYYY-MM-DD`, `{datetime}`: `YYYY-MM-DD-HHMM`
+- `{yyyy}`, `{yy}`, `{mm}`, `{dd}`, `{hh}`, `{mi}`, `{ss}`: individual date and time parts
+
+For example, `{prefix}_{yyyy}{mm}{dd}_{hh}{mi}{ss}` gives `Send-Archive_20260422_143205.zip`. Unknown placeholders are kept as-is.
 
 *Note: more options can be found here: https://github.com/timvisee/send/blob/master/server/config.js*
 
