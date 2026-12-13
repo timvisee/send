@@ -1,3 +1,4 @@
+const { promisify } = require('util');
 const config = require('../config');
 const Metadata = require('../metadata');
 const mozlog = require('../log');
@@ -51,11 +52,24 @@ class DB {
     const prefix = getPrefix(expireSeconds);
     const filePath = `${prefix}-${id}`;
     await this.storage.set(filePath, file);
-    this.redis.hset(id, 'prefix', prefix);
-    if (meta) {
-      this.redis.hmset(id, meta);
+    try {
+      const multi = this.redis.multi().hset(id, 'prefix', prefix);
+      if (meta) {
+        multi.hmset(id, meta);
+      }
+      multi.expire(id, expireSeconds);
+      const replies = await promisify(multi.exec).call(multi);
+      const error = (replies || []).find(reply => reply instanceof Error);
+      if (error) {
+        throw error;
+      }
+    } catch (e) {
+      // Without its metadata the file can't be downloaded, don't keep it
+      Promise.resolve()
+        .then(() => this.storage.del(filePath))
+        .catch(err => this.log.error('del', err));
+      throw e;
     }
-    this.redis.expire(id, expireSeconds);
   }
 
   setField(id, key, value) {
