@@ -139,6 +139,7 @@ accountBenefitSync = Gedeelde bestanden vanaf andere apparaten beheren
 accountBenefitMoz = Info over andere services van { -mozilla }
 signOut = Afmelden
 okButton = OK
+deleteConfirmation = Weet u zeker dat u dit bestand wilt verwijderen?
 downloadingTitle = Downloaden
 noStreamsWarning = Deze browser kan een bestand van deze omvang mogelijk niet ontcijferen.
 noStreamsOptionCopy = Koppeling kopiëren om in een andere browser te openen
